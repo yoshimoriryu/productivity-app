@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 14% 6%;
+    --foreground: 40 15% 92%;
+
+    --card: 20 12% 9%;
+    --card-foreground: 40 15% 92%;
+
+    --border: 30 10% 16%;
+    --input: 30 10% 14%;
+    --ring: 35 90% 58%;
+
+    --primary: 35 90% 58%;
+    --primary-foreground: 20 14% 6%;
+
+    --secondary: 30 10% 16%;
+    --secondary-foreground: 40 15% 92%;
+
+    --muted: 25 10% 13%;
+    --muted-foreground: 35 8% 52%;
+
+    --accent: 35 90% 58%;
+    --accent-foreground: 20 14% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 15% 92%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 2px; }
